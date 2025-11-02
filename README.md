@@ -47,6 +47,75 @@ make show-stats
 
 Each network comes in multiple formats: JSON (for NetworkX), GraphML (for Cytoscape/Gephi), and CSV (for analysis).
 
+## 🌐 Web Interface for Interactive Visualization
+
+MitoNet now includes a **web-based interactive interface** for querying and visualizing protein-protein interaction networks in real-time using Cytoscape.js!
+
+### Quick Start with Web Interface
+
+```bash
+# 1. Create a demo database (with sample proteins)
+python init_demo_db.py
+
+# 2. Start the web server
+mitonet web
+
+# 3. Open your browser to http://localhost:5000
+```
+
+### Features
+
+- **Interactive Network Visualization**: Query protein networks by gene symbols and visualize them with Cytoscape.js
+- **Network Expansion**: Explore 1-hop, 2-hop, or 3-hop neighbor networks
+- **Real-time Queries**: Query the MitoNet database directly from your browser
+- **Multiple Layouts**: Force-directed, circular, concentric, and grid layouts
+- **Export Options**: Export networks as PNG images or JSON data
+- **Example Networks**: Pre-loaded examples including TP53, BRCA1/2, MAPK, and apoptosis pathways
+
+### Usage Examples
+
+1. **Query by Gene Symbols**:
+   - Enter: `TP53,MDM2,BRCA1`
+   - Select network expansion (1-3 hops)
+   - Click "Query Network"
+
+2. **Explore Example Networks**:
+   - Click "Load Example" button
+   - Choose from pre-defined pathways (p53, BRCA, MAPK, etc.)
+   - Instantly visualize the network
+
+3. **Interact with the Network**:
+   - Click nodes to see protein details
+   - Drag nodes to rearrange
+   - Apply different layouts
+   - Export as PNG or JSON
+
+### Web Server Options
+
+```bash
+# Start on default port (5000)
+mitonet web
+
+# Start on custom port
+mitonet web --port 8080
+
+# Enable debug mode
+mitonet web --debug
+
+# Bind to all interfaces
+mitonet web --host 0.0.0.0 --port 5000
+```
+
+### Using PyPath (Optional)
+
+For querying external biological databases directly, you can install PyPath:
+
+```bash
+pip install -e ".[pypath]"
+```
+
+Note: PyPath has some dependency issues with newer Python versions. The web interface works with the MitoNet database by default.
+
 ## Quick Start
 
 ```bash

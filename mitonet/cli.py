@@ -287,6 +287,32 @@ def checkpoints(ctx, phase):
     finally:
         session.close()
 
+@cli.command()
+@click.option('--host', default='0.0.0.0', help='Host to bind to')
+@click.option('--port', default=5000, type=int, help='Port to bind to')
+@click.option('--debug', is_flag=True, help='Enable debug mode')
+@click.pass_context
+def web(ctx, host, port, debug):
+    """Start the web server for interactive network visualization"""
+    click.echo("=" * 60)
+    click.echo("🌐 Starting MitoNet Web Server")
+    click.echo("=" * 60)
+    click.echo(f"\n📡 Server URL: http://{host}:{port}")
+    click.echo(f"🔧 Debug mode: {'ON' if debug else 'OFF'}")
+    click.echo("\n💡 Open your web browser and navigate to the URL above")
+    click.echo("   to access the interactive network visualization interface.")
+    click.echo("\nPress Ctrl+C to stop the server\n")
+
+    try:
+        from .web_app import run_server
+        run_server(host=host, port=port, debug=debug)
+    except ImportError as e:
+        click.echo(f"❌ Failed to start web server: {e}")
+        click.echo("\nMake sure Flask is installed:")
+        click.echo("  pip install flask flask-cors")
+    except KeyboardInterrupt:
+        click.echo("\n\n👋 Server stopped")
+
 
 if __name__ == '__main__':
     cli()

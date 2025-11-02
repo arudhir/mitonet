@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MitoNet - Protein-Protein Interaction Network Viewer</title>
+
+    <!-- Cytoscape.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.28.1/cytoscape.min.js"></script>
+
+    <!-- Cytoscape layout extensions -->
+    <script src="https://cdn.jsdelivr.net/npm/layout-base@2.0.1/layout-base.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/cose-base@2.2.0/cose-base.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/cytoscape-cose-bilkent@4.1.0/cytoscape-cose-bilkent.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🧬 MitoNet</h1>
+            <p class="subtitle">Protein-Protein Interaction Network Viewer</p>
+        </header>
+
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <div class="input-section">
+                <h3>Query Network</h3>
+
+                <!-- Query Type Selector -->
+                <div class="form-group">
+                    <label for="queryType">Query Type:</label>
+                    <select id="queryType" class="form-control">
+                        <option value="genes">Gene Symbols</option>
+                        <option value="pathway">Pathway ID</option>
+                    </select>
+                </div>
+
+                <!-- Query Input -->
+                <div class="form-group">
+                    <label for="queryInput">Enter Gene Symbols (comma-separated):</label>
+                    <input
+                        type="text"
+                        id="queryInput"
+                        class="form-control"
+                        placeholder="e.g., TP53,BRCA1,MDM2"
+                        value="TP53,MDM2,MDM4"
+                    >
+                    <small class="help-text">
+                        For genes: Enter comma-separated gene symbols (e.g., TP53,BRCA1,MDM2)<br>
+                        For pathways: Enter Reactome ID (e.g., R-HSA-1428517) or gene list
+                    </small>
+                </div>
+
+                <!-- Network Expansion -->
+                <div class="form-group">
+                    <label for="nHops">Network Expansion:</label>
+                    <select id="nHops" class="form-control">
+                        <option value="1" selected>1 hop (direct neighbors)</option>
+                        <option value="2">2 hops (neighbors of neighbors)</option>
+                        <option value="3">3 hops (extended network)</option>
+                    </select>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="button-group">
+                    <button id="queryBtn" class="btn btn-primary">Query Network</button>
+                    <button id="examplesBtn" class="btn btn-secondary">Load Example</button>
+                    <button id="clearBtn" class="btn btn-outline">Clear</button>
+                </div>
+
+                <!-- Status -->
+                <div id="status" class="status-message"></div>
+            </div>
+
+            <!-- Network Info -->
+            <div class="info-section" id="networkInfo" style="display: none;">
+                <h3>Network Statistics</h3>
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Proteins:</span>
+                        <span class="stat-value" id="numProteins">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Interactions:</span>
+                        <span class="stat-value" id="numInteractions">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Query Genes:</span>
+                        <span class="stat-value" id="queryGenes">-</span>
+                    </div>
+                </div>
+
+                <h4 style="margin-top: 20px;">Layout</h4>
+                <div class="button-group">
+                    <button class="btn btn-sm" onclick="applyLayout('cose-bilkent')">Force-Directed</button>
+                    <button class="btn btn-sm" onclick="applyLayout('circle')">Circle</button>
+                    <button class="btn btn-sm" onclick="applyLayout('concentric')">Concentric</button>
+                    <button class="btn btn-sm" onclick="applyLayout('grid')">Grid</button>
+                </div>
+
+                <h4 style="margin-top: 20px;">Export</h4>
+                <div class="button-group">
+                    <button class="btn btn-sm" onclick="exportPNG()">Export PNG</button>
+                    <button class="btn btn-sm" onclick="exportJSON()">Export JSON</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Visualization Panel -->
+        <div class="viz-panel">
+            <div id="cy"></div>
+            <div id="nodeInfo" class="node-info"></div>
+        </div>
+
+        <!-- Examples Modal -->
+        <div id="examplesModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Example Networks</h2>
+                <div id="examplesList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Script -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
